@@ -18,3 +18,7 @@ variable "airbnb_files" {
     "listings.csv" = "resources/listings.csv"
   }
 }
+
+variable "topic_name" {
+  type = string
+}

@@ -18,10 +18,11 @@ module "bigquery" {
 }
 
 module "serviceaccount" {
-  source           = "./modules/serviceaccount"
-  project_id       = var.project_id
-  ghaprovider      = local.ghaprovider
-  gha_display_name = local.gha_display_name
+  source            = "./modules/serviceaccount"
+  project_id        = var.project_id
+  ghaprovider       = local.ghaprovider
+  gha_display_name  = local.gha_display_name
+  subscription_name = module.pubsub.subscription_name
 }
 
 module "dataflow" {
@@ -35,4 +36,11 @@ module "artifactregistry" {
   project_id            = var.project_id
   region                = var.region
   service_account_email = module.serviceaccount.dataflow_sa_email
+}
+
+module "pubsub" {
+  source     = "./modules/pubsub"
+  project_id = var.project_id
+  topic_name = var.topic_name
+  #  service_account_email = module.serviceaccount.dataflow_sa_email
 }
