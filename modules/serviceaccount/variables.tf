@@ -12,3 +12,8 @@ variable "gha_display_name" {
   type        = string
   description = "Workload identity pool provider display name"
 }
+
+variable "subscription_name" {
+  type        = string
+  description = "Pubsub subscription name"
+}

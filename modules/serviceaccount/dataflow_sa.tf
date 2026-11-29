@@ -37,5 +37,13 @@ resource "google_project_iam_member" "artifact_registry_writer" {
   member  = "serviceAccount:${google_service_account.dataflow_sa.email}"
 }
 
+#Using this because the data flow service account will be a consumer and not a publisher
+#doing this allows us to separate producer and consumer concerns and allows for principles of least privilege
+resource "google_pubsub_subscription_iam_member" "music_reviews_subscriber" {
+  project = var.project_id
+  subscription = var.subscription_name
+  role    = "roles/pubsub.subscriber"
+  member  = "serviceAccount:${google_service_account.dataflow_sa.email}"
+}
 
 
