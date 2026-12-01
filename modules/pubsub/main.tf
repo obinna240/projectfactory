@@ -55,6 +55,18 @@ resource "google_pubsub_schema" "music_review" {
           }
         ]
         default = null
+      },
+      {
+        name = "genre"
+        type = [
+          "null",
+          {
+            type    = "enum"
+            name    = "genre"
+            symbols = ["RnB", "Rock", "Blues", "Jazz", "Gospel", "Soul", "Afrobeats", "Pop"]
+          }
+        ]
+        default = null
       }
     ]
   })
